@@ -10,7 +10,7 @@
 <main class="wrap">
 <a class="back" href="./">&larr; Back</a>
 <h1 class="doc-title">Privacy Policy</h1>
-<p class="meta">Last updated: 15 April 2026</p>
+<p class="meta">Last updated: 16 April 2026</p>
 
 <p>IC Photo for Singapore ("the App", "we") is built to produce Singapore-compliant ID photos entirely on your device. We designed the App to be privacy-respecting by default. This policy explains what we do and do not collect.</p>
 
@@ -21,12 +21,18 @@
 <p>The App requests access to your camera to capture a photo, and optionally to your photo library so you can import an existing photo or save the final result. All captured and imported images are processed on your device. Images never leave your device unless you explicitly save, share, or print them using iOS system features.</p>
 
 <h2>3. On-Device Processing</h2>
-<p>Face detection, head-height measurement, background segmentation, and cropping are performed on your device using Apple's Vision framework. No image or facial data is uploaded.</p>
+<p>Head-height measurement, background segmentation, cropping, and compliance checks are performed on your device using Apple's Vision framework. No image data is uploaded.</p>
 
-<h2>4. Purchases</h2>
+<h2>4. Face Data</h2>
+<p><strong>What we collect.</strong> To auto-crop the photo to ICA head-height and top-space rules, the App uses Apple's on-device Vision framework (<code>VNDetectFaceRectanglesRequest</code> and <code>VNGenerateForegroundInstanceMaskRequest</code>) to derive a face bounding rectangle and a foreground mask from the photo you just captured or imported.</p>
+<p><strong>How it is used.</strong> The face rectangle is used solely to position the crop window so the head occupies 65–80% of the frame with the correct top margin, as required by ICA. The foreground mask is used solely to replace the background with pure white (#FFFFFF). The App does not perform facial recognition, does not create or store faceprints or face embeddings, and does not use face data to identify, authenticate, or track any person.</p>
+<p><strong>Sharing.</strong> Face data is never shared with any third party. The App makes no network requests and has no backend. No data is sent to us, to Apple beyond on-device framework calls, or to any other party.</p>
+<p><strong>Storage and retention.</strong> Face data (the bounding rectangle and mask) exists only in memory during the editing session. It is never written to disk and is discarded when you leave the editing screen. Only the finished ID-photo image that you explicitly save is written to your device's Photos library via the standard iOS permission prompt; the face rectangle and mask themselves are not persisted anywhere.</p>
+
+<h2>5. Purchases</h2>
 <p>Purchases are processed by Apple via the App Store using StoreKit. We receive only the anonymous transaction and entitlement information Apple provides — we do not see your Apple ID, payment method, or billing address. Restore Purchases uses the same Apple mechanism.</p>
 
-<h2>5. Local Storage</h2>
+<h2>6. Local Storage</h2>
 <p>The App stores the following on your device only:</p>
 <ul>
   <li>Your saved photo history (images and metadata) in the App's sandbox, for your convenience.</li>
@@ -35,7 +41,7 @@
 </ul>
 <p>Uninstalling the App removes locally stored photos and preferences. Keychain entitlement records are managed by iOS.</p>
 
-<h2>6. Permissions Summary</h2>
+<h2>7. Permissions Summary</h2>
 <ul>
   <li><strong>Camera</strong> — to take your ID photo.</li>
   <li><strong>Photo Library (Read)</strong> — only if you choose to import an existing photo.</li>
@@ -43,13 +49,13 @@
 </ul>
 <p>You may revoke any permission at any time in iOS Settings &rarr; Privacy.</p>
 
-<h2>7. Children's Privacy</h2>
+<h2>8. Children's Privacy</h2>
 <p>The App is not directed to children under 13 and does not knowingly collect information from children.</p>
 
-<h2>8. Changes to This Policy</h2>
+<h2>9. Changes to This Policy</h2>
 <p>If we materially change this policy, we will update the date above and, where appropriate, notify users within the App.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p>Questions about this policy? Email <a href="mailto:fredwang0216@gmail.com">fredwang0216@gmail.com</a>.</p>
 
 </main>
